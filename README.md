@@ -14,7 +14,7 @@ repository, so the game runs fully offline and straight from GitHub Pages.
 
 ## ▶ Play
 
-**Live (GitHub Pages):** <https://YOUR-USERNAME.github.io/Ultimate-Game-Remastered/>
+**Live (GitHub Pages):** <https://yqynsam937-create.github.io/Ultimate-Game-Remastered/>
 
 No install, no build. Open the URL on a phone or a desktop and press **PLAY**.
 
@@ -134,7 +134,10 @@ The workflow lives in [.github/workflows/deploy.yml](.github/workflows/deploy.ym
    choose **GitHub Actions**.
 2. Push to `main`. The **Deploy to Pages** workflow runs and publishes.
 3. The game is then live at
-   `https://<owner>.github.io/Ultimate-Game-Remastered/`.
+   `https://yqynsam937-create.github.io/Ultimate-Game-Remastered/`.
+
+The workflow first verifies that every asset the page references actually
+exists, so a missing file fails the deploy instead of shipping a broken page.
 
 ### Paths
 
@@ -149,6 +152,25 @@ npx gh-pages -d .
 ```
 
 ---
+
+## ✅ Testing
+
+A headless Puppeteer harness lives in [`tests/`](tests/) — it runs the real
+built files in a real browser and produced the numbers in
+[docs/QA.md](docs/QA.md).
+
+```bash
+cd tests && npm install
+cd .. && python3 -m http.server 8080     # in a second terminal
+cd tests && node test.js                 # functional suite
+cd tests && node collision2.js           # hazard collision matrix
+```
+
+Point it at the live deployment with `GC_URL`:
+
+```bash
+GC_URL=https://yqynsam937-create.github.io/Ultimate-Game-Remastered/ node test.js
+```
 
 ## 🎯 Tuning
 

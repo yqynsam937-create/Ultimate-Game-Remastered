@@ -84,6 +84,25 @@ positives. 0 page errors.**
 | registered | 147 |
 | missed | **0** |
 | false positives | **0 / 12** |
+| edge-accuracy sweep | **39 / 39 consistent** |
+
+### Edge accuracy
+
+The contact boundary was swept by offsetting a hazard laterally and measuring
+the true closest approach in the same run, then checking that a collision
+fired **exactly** when that distance was inside the contact radius:
+
+| clearance from contact | closest approach | contact r | fired |
+| --- | --- | --- | --- |
+| −1.11 | 1.409 | 1.62 | yes |
+| −0.74 | 1.589 | 1.62 | yes |
+| −0.37 | 1.401 | 1.62 | yes |
+| 0.00 | 1.666 | 1.62 | no |
+| +0.37 | 2.059 | 1.62 | no |
+| +1.11 | 2.765 | 1.62 | no |
+
+39/39 cases agreed — no clipping through edges, and no hits on clear
+near-misses.
 
 ### Before the fix (same harness, original code)
 

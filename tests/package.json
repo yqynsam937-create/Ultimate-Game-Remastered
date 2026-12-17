@@ -1,0 +1,16 @@
+{
+  "name": "glow-canyon-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Headless QA harness for GLOW CANYON (functional, collision-matrix, fairness, memory).",
+  "scripts": {
+    "test": "node test.js",
+    "collision": "node collision2.js",
+    "fair": "node fair.js normal",
+    "leak": "node leak.js",
+    "standalone": "node standalone.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^23.0.0"
+  }
+}

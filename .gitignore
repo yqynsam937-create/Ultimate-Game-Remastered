@@ -18,3 +18,7 @@ shots/
 .netrc
 *token*
 *secret*
+
+# generated test output
+tests/shots/
+tests/*.json
