@@ -1,0 +1,20 @@
+# dependencies / tooling
+node_modules/
+testenv/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# local screenshots / scratch
+shots/
+*.png
+
+# never commit credentials
+.env
+.git-credentials
+.netrc
+*token*
+*secret*
